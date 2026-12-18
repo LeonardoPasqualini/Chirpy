@@ -8,8 +8,9 @@ const app = express()
 const PORT = 8080
 
 app.get('/api/healthz', handlerReadiness)
-app.get('/api/metrics', handlerMetrics)
-app.get('/api/reset', handlerReset)
+
+app.get('/admin/metrics', handlerMetrics)
+app.get('/admin/reset', handlerReset)
 
 app.use(middlewareMetricsInc, middlewareLogResponses);
 app.use('/app', express.static("./src/app"))
